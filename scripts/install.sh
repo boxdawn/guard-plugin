@@ -7,14 +7,23 @@
 # release named below, and used only if its sha256 matches the value pinned
 # here. Until it is in place the hook cannot start, and onFailure "block"
 # stops the command: no download, no commands.
+#
+# hooks.json runs this and install.ps1 from one shell-form command, which
+# Claude Code hands to sh (macOS, Linux), Git Bash (Windows) or PowerShell
+# (Windows without Git Bash). sh and Git Bash run its first line, which picks
+# this script or install.ps1 by `uname` and execs it. PowerShell reads that
+# line as `echo #` plus a block comment (`<# … #>`) and runs the last line,
+# install.ps1. Two exec-form commands (`sh`, `powershell.exe`) would each be
+# looked up on PATH, and the one missing on this OS would put
+# "SessionStart:startup hook error" at the top of every session.
 set -eu
 
-VERSION=0.4.22
-BUILD=b1dd08ffd95a625d2123d1379b555eec12eef75d
-SUM_MACOS_ARM64=763e4aaccca06a3ac7b458e17eb350444ff14ece0121acfa98955cdccfa17808
-SUM_MACOS_X64=2e12d289470f3452d799af41278a6369c6a2303f201d44f8030871e2f00ff55c
-SUM_LINUX_X64=0fdb1dbaa928fb41e83a531232d7de0def1f8510c2870f2a37f0abe1666b2256
-SUM_LINUX_ARM64=2e6d9524c8cdd432e5a958189e844803f9b354942e07693f552b492266f1f710
+VERSION=0.4.23
+BUILD=1a3e741cd38edc2af156c68d0326cd55e50e592b
+SUM_MACOS_ARM64=212a6d93571a30bf111992ce02cbfab2f42b6dbbd730199536c5f91c717e8eed
+SUM_MACOS_X64=13e69594ab3eb63f6caf6f8d035c21aeee011e8caac553266f9c4e2d6cddd656
+SUM_LINUX_X64=605afa35c14882e7d2aaceff47700b2d73b409fe7ba562d02e06a7a7f8d48990
+SUM_LINUX_ARM64=3988231ba5f28d915f0fe36081e4c4c73f8bd56f24ace77085f5f2f3db83e745
 
 case "$(uname -s)" in
   Darwin) os=macos ;;
