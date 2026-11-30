@@ -2,13 +2,14 @@
 # $env:CLAUDE_PLUGIN_DATA\current\bdxguard.exe (see install.sh). Downloaded
 # once per version from the boxdawn/guard GitHub release named below and used
 # only if its sha256 matches the value pinned here. Uses the curl.exe and
-# tar.exe that ship with Windows 10 and later.
+# tar.exe that ship with Windows 10 and later. How hooks.json starts this from
+# Git Bash or from PowerShell: see install.sh.
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { exit 0 }
 
-$Version = '0.4.22'
-$Build = 'b1dd08ffd95a625d2123d1379b555eec12eef75d'
-$Sum = 'a46a3aa6a843c535d1a438cd4467763eab7837b7dbe395cfc4c343ea0fd6a4cb'
+$Version = '0.4.23'
+$Build = '1a3e741cd38edc2af156c68d0326cd55e50e592b'
+$Sum = 'acc1a65d470adccaee5692e3a0ef2ad576e481ad1a46a0193d6e3cd7cf743793'
 
 # Windows on Arm runs the x64 build under emulation.
 if ($env:PROCESSOR_ARCHITECTURE -notin @('AMD64', 'ARM64')) {
