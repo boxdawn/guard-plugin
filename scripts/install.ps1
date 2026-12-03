@@ -7,9 +7,9 @@
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { exit 0 }
 
-$Version = '0.4.24'
-$Build = 'a4d7e32fc089d266bdcc4626c0a3d16861ce0f9b'
-$Sum = 'b61b5f2ee40f6f3f263d7b2f1e67b1c2fb83c2311b23579cd1486a837246bf85'
+$Version = '0.4.25'
+$Build = 'e36a230bcb5ebf52e13ea7e5384bdfe361a41965'
+$Sum = '9ea4995e92504f2f0d5693fcd328e82f92489ee47d9e3c4f891e78e1ba4d7be7'
 
 # Windows on Arm runs the x64 build under emulation.
 if ($env:PROCESSOR_ARCHITECTURE -notin @('AMD64', 'ARM64')) {
