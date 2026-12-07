@@ -3,7 +3,7 @@
   "displayName": "Boxdawn guard",
   "version": "0.4.31",
   "description": "Judges each Bash and PowerShell command, and each read of a secret file by name, before Claude runs it: deny, ask, or no decision.",
-  "author": { "name": "Boxdawn", "url": "https://boxdawn.com" },
+  "author": { "name": "Boxdawn", "url": "https://github.com/boxdawn" },
   "homepage": "https://github.com/boxdawn/guard",
   "repository": "https://github.com/boxdawn/guard-plugin",
   "license": "FSL-1.1-ALv2",
