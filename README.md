@@ -1,17 +1,16 @@
 <div align="center">
   <img src="https://avatars.githubusercontent.com/u/317308737?s=160&v=4" width="80" alt="Boxdawn" />
   <h1>Boxdawn guard</h1>
-  <p><strong>Stops dangerous commands before Claude Code runs them.</strong></p>
+  <p><strong>Checks each Bash and PowerShell command before Claude Code runs it, and denies or asks about the risky ones with the reason.</strong></p>
   <p>
     <a href="https://github.com/boxdawn/guard/releases/latest"><img src="https://img.shields.io/github/v/release/boxdawn/guard?label=release" alt="Latest release" /></a>
     <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-FSL--1.1--ALv2-blue" alt="License: FSL-1.1-ALv2" /></a>
     <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Windows, macOS, Linux" />
   </p>
   <p>
-    <a href="https://boxdawn.com">Website</a> ·
     <a href="#install">Install</a> ·
     <a href="#what-this-plugin-runs-fetches-and-sends">What it runs and sends</a> ·
-    <a href="https://boxdawn.com/privacy">Privacy</a> ·
+    <a href="https://github.com/boxdawn/guard/blob/main/PRIVACY.md">Privacy</a> ·
     <a href="https://github.com/boxdawn/guard">Source</a>
   </p>
 </div>
@@ -44,7 +43,7 @@ From the Claude plugin directory, or in Claude Code from Boxdawn's own marketpla
 - **Until the build is in place** (first session start, no network, or a sha256 mismatch), the hook cannot run and Claude Code blocks the Bash or PowerShell call (`onFailure: block`): no guard, no command. Read, Grep, Write, Edit and MultiEdit calls are not blocked when the guard cannot run.
 - **With a Boxdawn API key** in the plugin's settings (`/plugin configure`), the guard also fetches signed rules from Boxdawn in the background at session start. That request carries the key only. On a paid plan the same background process then sends the block record (the tool, deny or ask, the rule ids and where the target sits; never a command or a path) and deletes it from your machine, unless `keep_blocks_local` is on. Without a key, nothing is sent to Boxdawn.
 
-What the guard sends, keeps and deletes: [boxdawn.com/privacy](https://boxdawn.com/privacy).
+What the guard sends, keeps and deletes: [PRIVACY.md](https://github.com/boxdawn/guard/blob/main/PRIVACY.md) in boxdawn/guard.
 
 ## What it covers
 
@@ -58,4 +57,4 @@ Builds: Windows x64 (and Windows on Arm through emulation), macOS on Apple silic
 
 ## License
 
-[FSL-1.1-ALv2](LICENSE.md). Source-available; each version becomes Apache 2.0 two years after its release. Built by [Boxdawn](https://boxdawn.com).
+[FSL-1.1-ALv2](LICENSE.md). Source-available; each version becomes Apache 2.0 two years after its release. Built by [Boxdawn](https://github.com/boxdawn).
